@@ -1,0 +1,12 @@
+[Unit]
+Description=Spread NIC receive work across all CPUs (RPS) for RTP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vicidial-rps.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
